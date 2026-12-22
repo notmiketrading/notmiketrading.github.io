@@ -368,6 +368,33 @@
   .w-msg.bad{color:#FF7B72;}
   .w-msg.good{color:#56D364;}
 
+  /* ---- partner --------------------------------------------------------
+     Quieter than both blue cards on purpose, so the hierarchy reads
+     Killzonda first. That one is Mike's own product with a 0.38 blue
+     border; the enquiry card is 0.20; this is neutral grey. An affiliate
+     link should not out-shout the thing he actually owns. */
+  .partner{
+    display:flex;align-items:center;gap:14px;margin-top:14px;
+    min-height:76px;padding:13px 16px;border-radius:12px;
+    border:1px solid var(--line);background:var(--char-2);
+    text-decoration:none;color:var(--text);
+    transition:border-color 240ms var(--ease), background-color 240ms var(--ease);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .partner:hover{border-color:rgba(255,255,255,0.13);background:var(--char-3);}
+  .partner:hover .arw{transform:translate(2px,-2px);color:var(--text-2);}
+  .p-glyph{
+    flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:var(--char-3);
+    display:grid;place-items:center;
+  }
+  /* Their mark is a green gradient, and this is the real asset rather than
+     a redrawing of it. Flattened to white because every other brand here is
+     flat white, Discord and Instagram included: the page has one accent
+     colour and a second one would read as an advert dropped into it. */
+  .p-glyph img{width:22px;height:22px;display:block;filter:brightness(0) invert(1);opacity:.9;}
+  .partner:hover .p-glyph img{opacity:1;}
+
   .foot{
     margin-top:46px;padding-top:20px;border-top:1px solid var(--line);
     display:flex;justify-content:center;
@@ -570,6 +597,24 @@
         <span class="term-1">Start Your 7 Day Free Trial</span>
         <span class="term-2">Then 40% off with <span class="nb">code <span class="code">NMT</span></span>. <span class="nb">$11.99/mo for 3 months</span></span>
       </span>
+    </a>
+
+    <!-- ===================== partner =====================
+         rel="sponsored" because this is an affiliate link. Search engines ask
+         for it on paid or commission links, and leaving it off a monetised
+         link is the kind of thing that quietly counts against a domain.
+
+         The code cannot ride in the URL: their checkout ignores coupon, promo,
+         ref, discount_code, promo_code and aff, and leaves the promo box empty
+         with no cookie set. So the card has to tell people to type it. -->
+    <a class="partner rise" data-rise href="https://checkout.toponefutures.com/"
+       target="_blank" rel="noopener noreferrer sponsored">
+      <span class="p-glyph" aria-hidden="true"><img src="topone-mark.png" alt="" width="66" height="66"></span>
+      <span class="meta">
+        <span class="nm">TopOne Futures</span>
+        <span class="ds">Get funded &mdash; <span class="nb">code <span class="code">NMT</span> at checkout</span></span>
+      </span>
+      <span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
     </a>
 
     <footer class="foot rise" data-rise>
