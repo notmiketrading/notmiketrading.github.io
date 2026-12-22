@@ -395,6 +395,26 @@
   .p-glyph img{width:22px;height:22px;display:block;filter:brightness(0) invert(1);opacity:.9;}
   .partner:hover .p-glyph img{opacity:1;}
 
+  /* A button rather than the little arrow the social rows use. An arrow says
+     "this goes somewhere"; a button says "this is a thing you buy", which is
+     the difference between a link row and an offer. */
+  .p-cta{
+    flex:0 0 auto;padding:9px 16px;border-radius:8px;
+    font-size:12.5px;font-weight:700;letter-spacing:-0.01em;
+    color:#fff;background:var(--blue);border:1px solid var(--blue);
+    transition:filter 200ms var(--ease);
+  }
+  .partner:hover .p-cta{filter:brightness(1.14);}
+
+  /* Required rather than decorative. The FTC asks for a clear disclosure of a
+     material connection wherever a recommendation earns money, and this page
+     now earns on a click. Small, but in the same eyeline as the thing it is
+     about rather than buried at the bottom. */
+  .affnote{
+    margin-top:9px;padding:0 4px;
+    font-size:11px;line-height:1.5;color:var(--text-3);
+  }
+
   .foot{
     margin-top:46px;padding-top:20px;border-top:1px solid var(--line);
     display:flex;justify-content:center;
@@ -606,16 +626,26 @@
 
          The code cannot ride in the URL: their checkout ignores coupon, promo,
          ref, discount_code, promo_code and aff, and leaves the promo box empty
-         with no cookie set. So the card has to tell people to type it. -->
-    <a class="partner rise" data-rise href="https://checkout.toponefutures.com/"
+         with no cookie set. So the card has to tell people to type it.
+
+         The href lands on the Elite Daily product page, where the buyer picks
+         their own account size. A direct add-to-cart link does work, in the
+         form ?add-to-cart=523625&variation_id=<id>&quantity=<n>, but it forces
+         a size and a quantity on a stranger before they have seen a price.
+         Variation ids: 523630 $25k, 523631 $50k, 523632 $100k, 523633 $150k.
+         Their checkout caps this product at 3 per order: 4 and 5 both clamp
+         down to 3. -->
+    <a class="partner rise" data-rise href="https://checkout.toponefutures.com/?product=elite-daily"
        target="_blank" rel="noopener noreferrer sponsored">
       <span class="p-glyph" aria-hidden="true"><img src="topone-mark.png" alt="" width="66" height="66"></span>
       <span class="meta">
         <span class="nm">TopOne Futures</span>
-        <span class="ds">Get funded &mdash; <span class="nb">code <span class="code">NMT</span> at checkout</span></span>
+        <span class="ds">Elite Daily &mdash; <span class="nb">code <span class="code">NMT</span> at checkout</span></span>
       </span>
-      <span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      <span class="p-cta">Buy now</span>
     </a>
+    <p class="affnote rise" data-rise>I earn a commission if you buy through this link. The discount is set by
+      TopOne Futures and can change; your final price is shown at their checkout.</p>
 
     <footer class="foot rise" data-rise>
       <p>&copy; <span id="y">2026</span> notmiketrading</p>
